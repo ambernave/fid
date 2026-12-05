@@ -43,6 +43,26 @@
       line-height: 1.6;
       color: #555a56;
     }
+    
+/* Widen the AGEC case study content */
+.case-main {
+  width: calc(100% - 80px);
+  max-width: 1300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-media,
+.section-wide {
+  width: 100%;
+  max-width: none;
+}
+
+@media (max-width: 768px) {
+  .case-main {
+    width: calc(100% - 40px);
+  }
+}
   </style>
 </head>
 
