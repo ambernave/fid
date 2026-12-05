@@ -1,1 +1,793 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A cohesive website experience for presenting services, programs, training, and organizational information."><meta name="theme-color" content="#F8F8F6"><title>WorkStream Nonprofit | Amber Nave</title><link rel="stylesheet" href="styles.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="subnav"><a class="wordmark" href="index.html" aria-label="Amber Nave homepage">Amber Nave.</a><nav class="links" aria-label="Main navigation"><a href="index.html">UX/UI Work</a><a href="digital-media.html">Digital Media</a><a href="index.html#contact">Contact</a></nav></header><main id="main" class="case-main"><div class="case-hero"><a class="text-link" href="index.html">← All projects</a><p class="eyebrow" style="margin-top:45px">Multi-page website design</p><h1>WorkStream Nonprofit</h1><p class="deck">Bringing clarity and consistency to a multi-page nonprofit website.</p></div><div class="hero-media color-workstream"><div class="media-placeholder">WorkStream<small>Hero image goes here</small></div></div><dl class="project-facts"><div><dt>My role</dt><dd>UX/UI Designer</dd></div><div><dt>Project type</dt><dd>Nonprofit website redesign</dd></div><div><dt>Project status</dt><dd>Client project</dd></div></dl><section class="section" id="overview"><div class="section-label">01 / Overview</div><div class="section-content"><h2>The project</h2><p>A cohesive website experience for presenting services, programs, training, and organizational information.</p></div></section><section class="section" id="challenge"><div class="section-label">02 / Challenge</div><div class="section-content"><h2>What needed to be addressed</h2><p>WorkStream’s website needed to communicate several distinct offerings, including services, training, programs, and organizational information, without leaving visitors to piece together how those offerings relate. A key challenge was creating consistency across pages with different content needs.</p></div></section><section class="section" id="approach"><div class="section-label">03 / Approach</div><div class="section-content"><h2>How I approached the design</h2><p>I contributed to a multi-page design direction using recurring navigation, typography, colors, content groupings, and UI components. The goal was to create continuity across the website while giving each service and program enough space to explain its purpose and next steps.</p></div></section><section class="section" id="decisions"><div class="section-label">04 / Design decisions</div><div class="section-content"><h2>Decisions behind the interface</h2><div class="decision-list"><div class="decision"><h3>Clear content grouping</h3><p>Services and programs were treated as distinct information areas so visitors could browse the offerings relevant to them.</p></div><div class="decision"><h3>Consistent interface patterns</h3><p>I used common layout structures, headings, spacing, and components across pages to help the site feel like one connected experience.</p></div><div class="decision"><h3>Scannable page hierarchy</h3><p>Information was organized into sections with descriptive headings and clear next-step links instead of relying on uninterrupted text.</p></div></div></div></section><section class="section-wide" id="designs"><span class="eyebrow">05 / Selected screens</span><h2>Design exploration &amp; final screens</h2><div class="image-gallery"><figure class="image-block"><div class="image-placeholder" data-image="assets/images/workstream-home.jpg"><span class="symbol" aria-hidden="true">▧</span><strong>Homepage</strong><span>Final or approved WorkStream homepage</span></div><figcaption>Homepage · Replace with <code>assets/images/workstream-home.jpg</code></figcaption></figure><figure class="image-block"><div class="image-placeholder" data-image="assets/images/workstream-services.jpg"><span class="symbol" aria-hidden="true">▧</span><strong>Services</strong><span>Fundamentals, Training, or Implementation page</span></div><figcaption>Services · Replace with <code>assets/images/workstream-services.jpg</code></figcaption></figure><figure class="image-block"><div class="image-placeholder" data-image="assets/images/workstream-programs.jpg"><span class="symbol" aria-hidden="true">▧</span><strong>Programs</strong><span>Programs overview or program detail page</span></div><figcaption>Programs · Replace with <code>assets/images/workstream-programs.jpg</code></figcaption></figure><figure class="image-block"><div class="image-placeholder" data-image="assets/images/workstream-details.jpg"><span class="symbol" aria-hidden="true">▧</span><strong>Design details</strong><span>Header, navigation, and recurring components</span></div><figcaption>Design details · Replace with <code>assets/images/workstream-details.jpg</code></figcaption></figure></div></section><section class="section" id="iteration"><div class="section-label">06 / Iteration</div><div class="section-content"><h2>Collaboration and refinement</h2><p>The site design was developed within a collaborative client workflow. Specific iterations and approval details can be added here when the related feedback and files are assembled.</p></div></section><section class="section" id="reflection"><div class="section-label">07 / Reflection</div><div class="section-content"><h2>What I learned</h2><p>WorkStream helped me think in systems rather than individual screens: the navigation, content hierarchy, and repeated components all have to work together as visitors move across an organization’s website.</p></div></section><nav class="case-bottom" aria-label="Project navigation"><a href="index.html">← Back to all projects</a><a href="giovannis.html">Next: Giovanni’s ↗</a></nav></main><footer class="site-footer"><span>© 2026 Amber Nave</span><span>UX/UI Design · Digital Media</span></footer></body></html>
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description"
+        content="A multi-page nonprofit website redesign extending an established design system across services, programs, blog, and contact pages.">
+
+  <meta name="theme-color" content="#F8F8F6">
+  <title>WorkStream Nonprofit | Amber Nave</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* CASE STUDY WIDTH */
+    .case-main {
+      box-sizing: border-box;
+      width: calc(100% - 80px);
+      max-width: 1300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-media,
+    .section-wide {
+      width: 100%;
+      max-width: none;
+    }
+
+    .hero-media {
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* GALLERY GRID */
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
+      gap: 48px 32px;
+      margin: 36px 0 70px;
+    }
+
+    /* EQUAL-SIZED GALLERY CARDS */
+    .image-gallery .image-block {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+      margin: 0;
+      padding: 20px;
+
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #DCDDD8;
+      border-radius: 12px;
+      overflow: hidden;
+
+      box-shadow: 0 4px 18px rgba(34, 37, 34, 0.05);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .image-gallery .image-block:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(34, 37, 34, 0.09);
+    }
+
+    /* CLICKABLE IMAGE PREVIEWS */
+    .gallery-open {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+      height: 300px;
+      padding: 12px;
+      margin: 0;
+
+      border: 0;
+      border-radius: 7px;
+      background: #F8F8F6;
+
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .gallery-open img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-open:hover img {
+      transform: scale(1.025);
+    }
+
+    .gallery-open:focus-visible {
+      outline: 3px solid #315B51;
+      outline-offset: 3px;
+    }
+
+    /* CARD CAPTIONS */
+    .image-gallery .image-block figcaption {
+      flex: 1;
+      margin-top: 18px;
+      padding: 0 4px 4px;
+      color: #555A56;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .image-gallery .image-block figcaption strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #222522;
+      font-size: 15px;
+    }
+
+    /* ORIGINAL / REDESIGN LABELS */
+    .image-label {
+      display: inline-block;
+      margin-bottom: 9px;
+      color: #315B51;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .image-label.original {
+      color: #777C78;
+    }
+
+    /* MODAL */
+    .image-modal {
+      box-sizing: border-box;
+      width: min(1100px, 94vw);
+      max-width: 94vw;
+      max-height: 94vh;
+      padding: 24px;
+
+      border: 1px solid #DCDDD8;
+      border-radius: 12px;
+
+      background: #F8F8F6;
+      color: #222522;
+
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+      overflow: auto;
+    }
+
+    .image-modal::backdrop {
+      background: rgba(20, 25, 23, 0.82);
+    }
+
+    .modal-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+
+      border: 1px solid #DCDDD8;
+      border-radius: 6px;
+
+      background: white;
+      color: #222522;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: #E9ECE8;
+    }
+
+    .modal-close:focus-visible {
+      outline: 3px solid #315B51;
+      outline-offset: 3px;
+    }
+
+    .modal-image {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 72vh;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .modal-caption {
+      margin: 16px 0 0;
+      color: #555A56;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* TABLET AND MOBILE */
+    @media (max-width: 768px) {
+      .case-main {
+        width: calc(100% - 40px);
+      }
+
+      .image-gallery {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        gap: 28px;
+      }
+
+      .image-gallery .image-block {
+        padding: 14px;
+      }
+
+      .gallery-open {
+        height: 260px;
+      }
+
+      .image-modal {
+        padding: 14px;
+      }
+
+      .modal-image {
+        max-height: 70vh;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .case-main {
+        width: calc(100% - 32px);
+      }
+
+      .image-gallery {
+        gap: 24px;
+      }
+
+      .image-gallery .image-block {
+        padding: 12px;
+      }
+
+      .gallery-open {
+        height: 220px;
+      }
+
+      .image-modal {
+        width: 96vw;
+        max-width: 96vw;
+        max-height: 90dvh;
+        padding: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .image-gallery .image-block,
+      .gallery-open img {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header class="subnav">
+    <a class="wordmark" href="index.html"
+       aria-label="Amber Nave homepage">
+      Amber Nave.
+    </a>
+
+    <nav class="links" aria-label="Main navigation">
+      <a href="index.html">UX/UI Work</a>
+      <a href="digital-media.html">Digital Media</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="case-main">
+
+    <!-- HERO -->
+    <div class="case-hero">
+      <a class="text-link" href="index.html">
+        ← All projects
+      </a>
+
+      <p class="eyebrow" style="margin-top:45px">
+        Multi-page website design
+      </p>
+
+      <h1>WorkStream Nonprofit</h1>
+
+      <p class="deck">
+        Bringing clarity and consistency to a multi-page
+        nonprofit website.
+      </p>
+    </div>
+
+    <div class="hero-media color-workstream">
+      <img
+        src="resume/WS-mockup.png"
+        alt="WorkStream Nonprofit secondary website page designs">
+    </div>
+
+    <!-- PROJECT FACTS -->
+    <dl class="project-facts">
+      <div>
+        <dt>My role</dt>
+        <dd>UX/UI Designer — Secondary Pages</dd>
+      </div>
+
+      <div>
+        <dt>Project type</dt>
+        <dd>Collaborative nonprofit website redesign</dd>
+      </div>
+
+      <div>
+        <dt>Project status</dt>
+        <dd>Client project</dd>
+      </div>
+    </dl>
+
+    <!-- 01 OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="section-label">01 / Overview</div>
+
+      <div class="section-content">
+        <h2>The project</h2>
+
+        <p>
+          WorkStream Nonprofit needed a cohesive website experience
+          that clearly presented its services, programs, training,
+          and organizational information.
+        </p>
+
+        <p>
+          My role focused on designing the secondary pages,
+          including Services, Programs, Blog, and Contact,
+          while carrying the visual direction established
+          by the redesigned homepage throughout the site.
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 CHALLENGE -->
+    <section class="section" id="challenge">
+      <div class="section-label">02 / Challenge</div>
+
+      <div class="section-content">
+        <h2>What needed to be addressed</h2>
+
+        <p>
+          WorkStream's original website contained information
+          about several distinct offerings, but the content
+          was presented through lengthy pages with limited
+          visual differentiation.
+        </p>
+
+        <p>
+          The challenge was to organize services, programs,
+          and organizational information into clearer sections
+          while maintaining a consistent experience across
+          pages with different content needs.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 APPROACH -->
+    <section class="section" id="approach">
+      <div class="section-label">03 / Approach</div>
+
+      <div class="section-content">
+        <h2>How I approached the design</h2>
+
+        <p>
+          The redesigned homepage established the visual
+          direction for WorkStream's updated website.
+          My responsibility was to extend that direction
+          into the secondary pages.
+        </p>
+
+        <p>
+          I applied consistent typography, colors,
+          navigation, spacing, page headers, and reusable
+          UI components while adapting the layouts to
+          accommodate different types of content.
+        </p>
+
+        <p>
+          Services required a flexible way to present
+          detailed offerings, programs needed a clearer
+          explanation of the available pathways, and
+          supporting pages needed to feel like part
+          of the same website.
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 DESIGN DECISIONS -->
+    <section class="section" id="decisions">
+      <div class="section-label">04 / Design decisions</div>
+
+      <div class="section-content">
+        <h2>Decisions behind the interface</h2>
+
+        <div class="decision-list">
+
+          <div class="decision">
+            <h3>Clear content grouping</h3>
+
+            <p>
+              I organized services and programs into
+              more distinct information areas, allowing
+              visitors to explore relevant offerings
+              without navigating through uninterrupted text.
+            </p>
+          </div>
+
+          <div class="decision">
+            <h3>Consistent interface patterns</h3>
+
+            <p>
+              I carried the established visual direction
+              across the secondary pages through recurring
+              page headers, typography, colors, cards,
+              navigation, and calls to action.
+            </p>
+          </div>
+
+          <div class="decision">
+            <h3>Scannable page hierarchy</h3>
+
+            <p>
+              I used descriptive headings, grouped content,
+              and structured layouts to help visitors
+              understand information and identify
+              appropriate next steps.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 SELECTED SCREENS -->
+    <section class="section-wide" id="designs">
+
+      <span class="eyebrow">05 / Selected screens</span>
+      <h2>Design exploration &amp; final screens</h2>
+
+      <div class="image-gallery">
+
+        <!-- HOMEPAGE REFERENCE -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge WorkStream homepage reference">
+            <img
+              src="resume/ws-home.png"
+              alt="WorkStream redesigned homepage used as the visual reference"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label">Design reference</span>
+            <strong>Established homepage direction</strong>
+            The homepage design provided the visual system
+            I carried across the secondary pages.
+            The homepage itself was not my design.
+          </figcaption>
+        </figure>
+
+        <!-- ORIGINAL SERVICES -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original WorkStream Services page">
+            <img
+              src="resume/ws-services-og.JPG"
+              alt="Original WorkStream Services page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label original">Original website</span>
+            <strong>Services — Before</strong>
+            The original page presented multiple service
+            offerings through long, stacked sections.
+          </figcaption>
+        </figure>
+
+        <!-- FINANCIAL MANAGEMENT -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge redesigned Financial Management page">
+            <img
+              src="resume/Services - Financial management.png"
+              alt="Redesigned WorkStream Financial Management services page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label">My redesign</span>
+            <strong>Services — Financial Management</strong>
+            Structured service cards, organized information,
+            and a pricing table provide a more scannable
+            presentation of the offering.
+          </figcaption>
+        </figure>
+
+        <!-- FRACTIONAL COO -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge redesigned Fractional COO page">
+            <img
+              src="resume/Services - Fractional COO.png"
+              alt="Redesigned WorkStream Fractional COO services page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label">My redesign</span>
+            <strong>Services — Fractional COO</strong>
+            Reusable service components, a three-phase
+            engagement timeline, and clearly grouped
+            information extend the same design language.
+          </figcaption>
+        </figure>
+
+        <!-- ORIGINAL PROGRAMS -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original WorkStream Programs page">
+            <img
+              src="resume/ws-programs-og.JPG"
+              alt="Original WorkStream Programs page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label original">Original website</span>
+            <strong>Programs — Before</strong>
+            The original programs page relied on long
+            vertically stacked informational sections.
+          </figcaption>
+        </figure>
+
+        <!-- REDESIGNED PROGRAMS -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge redesigned WorkStream Programs page">
+            <img
+              src="resume/ws-programs.png"
+              alt="Redesigned WorkStream Programs page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label">My redesign</span>
+            <strong>Programs — After</strong>
+            Distinct program sections and a staged
+            pathway help explain the available options
+            and how they relate to organizational growth.
+          </figcaption>
+        </figure>
+
+        <!-- ORIGINAL BLOG -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original WorkStream Blog page">
+            <img
+              src="resume/ws-blog-og.JPG"
+              alt="Original WorkStream Blog page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label original">Original website</span>
+            <strong>Blog — Before</strong>
+            The original blog displayed articles in a
+            text-heavy multi-column layout.
+          </figcaption>
+        </figure>
+
+        <!-- REDESIGNED BLOG -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge redesigned WorkStream Blog page">
+            <img
+              src="resume/ws-blog.png"
+              alt="Redesigned WorkStream Blog page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label">My redesign</span>
+            <strong>Blog — After</strong>
+            Consistent article cards, clearer spacing,
+            and a shared page header bring the blog
+            into the updated website design.
+          </figcaption>
+        </figure>
+
+        <!-- ORIGINAL CONTACT -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original WorkStream Contact page">
+            <img
+              src="resume/ws-contact-og.JPG"
+              alt="Original WorkStream Contact page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label original">Original website</span>
+            <strong>Contact — Before</strong>
+            The original contact page contained a
+            relatively simple form-based layout.
+          </figcaption>
+        </figure>
+
+        <!-- REDESIGNED CONTACT -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge redesigned WorkStream Contact page">
+            <img
+              src="resume/ws-contact.png"
+              alt="Redesigned WorkStream Contact page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label">My redesign</span>
+            <strong>Contact — After</strong>
+            The updated layout separates the primary
+            inquiry form, direct contact information,
+            and newsletter subscription into
+            clearly defined areas.
+          </figcaption>
+        </figure>
+
+        <!-- ORIGINAL ABOUT -->
+        <figure class="image-block">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original WorkStream About page">
+            <img
+              src="resume/ws-about-og.JPG"
+              alt="Original WorkStream About page"
+              loading="lazy">
+          </button>
+
+          <figcaption>
+            <span class="image-label original">Original website</span>
+            <strong>About — Before</strong>
+            The original About page provides additional
+            context for the site's earlier typography,
+            page hierarchy, and content presentation.
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- 06 ITERATION -->
+    <section class="section" id="iteration">
+      <div class="section-label">06 / Iteration</div>
+
+      <div class="section-content">
+        <h2>Collaboration and refinement</h2>
+
+        <p>
+          This project was completed within a collaborative
+          client workflow. The redesigned homepage established
+          the visual direction, and my secondary-page designs
+          extended that system to accommodate different
+          services, programs, and informational content.
+        </p>
+
+        <p>
+          A key consideration was maintaining consistency
+          while allowing each page to communicate its own
+          information clearly.
+        </p>
+      </div>
+    </section>
+
+    <!-- 07 REFLECTION -->
+    <section class="section" id="reflection">
+      <div class="section-label">07 / Reflection</div>
+
+      <div class="section-content">
+        <h2>What I learned</h2>
+
+        <p>
+          WorkStream helped me think in systems rather than
+          individual screens. Extending an existing design
+          direction required consistency across navigation,
+          content hierarchy, typography, and reusable
+          components, while adapting each page to its
+          particular purpose.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROJECT NAVIGATION -->
+    <nav class="case-bottom" aria-label="Project navigation">
+      <a href="index.html">← Back to all projects</a>
+      <a href="giovannis.html">Next: Giovanni’s ↗</a>
+    </nav>
+
+  </main>
+
+  <!-- IMAGE MODAL -->
+  <dialog class="image-modal"
+          id="imageModal"
+          aria-label="Enlarged project image">
+
+    <div class="modal-toolbar">
+      <button class="modal-close"
+              id="closeModal"
+              type="button">
+        Close ✕
+      </button>
+    </div>
+
+    <img class="modal-image"
+         id="modalImage"
+         alt="">
+
+    <p class="modal-caption" id="modalCaption"></p>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>© 2026 Amber Nave</span>
+    <span>UX/UI Design · Digital Media</span>
+  </footer>
+
+  <script>
+    const modal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalCaption = document.getElementById("modalCaption");
+    const closeModal = document.getElementById("closeModal");
+
+    document.querySelectorAll(".gallery-open").forEach(button => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        const figure = button.closest("figure");
+        const caption = figure.querySelector("figcaption strong");
+
+        modalImage.src = image.src;
+        modalImage.alt = image.alt;
+        modalCaption.textContent = caption
+          ? caption.textContent
+          : image.alt;
+
+        modal.showModal();
+      });
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.close();
+    });
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) {
+        modal.close();
+      }
+    });
+  </script>
+
+</body>
+</html>
