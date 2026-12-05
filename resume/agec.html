@@ -1,18 +1,31 @@
 
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <meta name="description" content="A consistent educational experience designed to help patients find and explore information about glaucoma care and treatment.">
   <meta name="theme-color" content="#F8F8F6">
 
   <title>Advanced Glaucoma EyeCare | Amber Nave</title>
-
   <link rel="stylesheet" href="styles.css">
 
   <style>
+    /* PAGE WIDTH */
+    .case-main {
+      width: calc(100% - 80px);
+      max-width: 1300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-media,
+    .section-wide {
+      width: 100%;
+      max-width: none;
+    }
+
     .hero-media {
       overflow: hidden;
     }
@@ -24,111 +37,224 @@
       object-fit: contain;
     }
 
-    .image-gallery .image-block {
-      margin: 0;
-      min-width: 0;
+    /* GALLERY GRID */
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 48px 32px;
+      margin: 36px 0 70px;
+      align-items: stretch;
     }
 
-    .image-gallery .image-block img {
+    /* CONSISTENT CARDS */
+    .image-gallery .image-block {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+      margin: 0;
+      padding: 20px;
+
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #DCDDD8;
+      border-radius: 12px;
+      overflow: hidden;
+
+      box-shadow: 0 4px 18px rgba(34, 37, 34, 0.05);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .image-gallery .image-block:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(34, 37, 34, 0.09);
+    }
+
+    /* CLICKABLE IMAGE AREA */
+    .gallery-open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 300px;
+      padding: 12px;
+      margin: 0;
+      border: 0;
+      border-radius: 7px;
+      background: #F8F8F6;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .gallery-open img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 4px;
+      transition: transform 0.25s ease;
     }
 
+    .gallery-open:hover img {
+      transform: scale(1.025);
+    }
+
+    .gallery-open:focus-visible {
+      outline: 3px solid #315B51;
+      outline-offset: 3px;
+    }
+
+    /* CARD CAPTIONS */
     .image-gallery .image-block figcaption {
-      margin-top: 12px;
+      flex: 1;
+      margin-top: 18px;
+      padding: 0 4px 4px;
+      color: #555A56;
       font-size: 14px;
-      line-height: 1.6;
-      color: #555a56;
+      line-height: 1.65;
+    }
+
+    .image-gallery .image-block figcaption strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #222522;
+      font-size: 15px;
+    }
+
+    /* FULL IMAGE MODAL */
+    .image-modal {
+      box-sizing: border-box;
+      width: min(1100px, 94vw);
+      max-width: 94vw;
+      max-height: 94vh;
+      padding: 24px;
+      border: 1px solid #DCDDD8;
+      border-radius: 12px;
+      background: #F8F8F6;
+      color: #222522;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+      overflow: auto;
+    }
+
+    .image-modal::backdrop {
+      background: rgba(20, 25, 23, 0.82);
+    }
+
+    .modal-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid #DCDDD8;
+      border-radius: 6px;
+      background: white;
+      color: #222522;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: #E9ECE8;
+    }
+
+    .modal-image {
+      display: block;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 72vh;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .modal-caption {
+      margin: 16px 0 0;
+      text-align: center;
+      font-size: 14px;
+      color: #555A56;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .case-main {
+        width: calc(100% - 40px);
+      }
+
+      .image-gallery {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .image-gallery .image-block {
+        padding: 14px;
+      }
+
+      .gallery-open {
+        height: 260px;
+      }
+
+      .image-modal {
+        padding: 14px;
+      }
+
+      .modal-image {
+        max-height: 70vh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .image-gallery .image-block,
+      .gallery-open img {
+        transition: none;
+      }
     }
     
-/* Widen the AGEC case study content */
-.case-main {
-  width: calc(100% - 80px);
-  max-width: 1300px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.hero-media,
-.section-wide {
-  width: 100%;
-  max-width: none;
-}
-
-@media (max-width: 768px) {
+/* Small mobile screens */
+@media (max-width: 480px) {
   .case-main {
-    width: calc(100% - 40px);
+    width: calc(100% - 32px);
   }
-}
-    
-/* AGEC Gallery Layout */
-.image-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px 32px;
-  margin-top: 36px;
-  margin-bottom: 70px;
-  align-items: start;
-}
 
-/* Individual Gallery Cards */
-.image-gallery .image-block {
-  background: #ffffff;
-  border: 1px solid #DCDDD8;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 0;
-  overflow: hidden;
-  box-shadow: 0 4px 18px rgba(34, 37, 34, 0.05);
-  transition: transform 0.25s ease,
-              box-shadow 0.25s ease;
-}
-
-/* Gallery Card Hover */
-.image-gallery .image-block:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(34, 37, 34, 0.09);
-}
-
-/* Gallery Images */
-.image-gallery .image-block img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-  object-fit: contain;
-}
-
-/* Captions */
-.image-gallery .image-block figcaption {
-  margin-top: 18px;
-  padding: 0 4px 4px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: #555a56;
-}
-
-.image-gallery .image-block figcaption strong {
-  display: block;
-  margin-bottom: 5px;
-  color: #222522;
-  font-size: 15px;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
   .image-gallery {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .image-gallery .image-block {
-    padding: 14px;
+    padding: 12px;
+  }
+
+  .gallery-open {
+    height: 220px;
+  }
+
+  .image-modal {
+    width: 96vw;
+    max-width: 96vw;
+    max-height: 90dvh;
+    padding: 12px;
+  }
+
+  .modal-image {
+    max-height: 72dvh;
+  }
+
+  .modal-close {
+    min-height: 44px;
   }
 }
+
   </style>
 </head>
 
@@ -164,9 +290,8 @@
     </div>
 
     <div class="hero-media color-agec">
-      <img
-        src="resume/agec_mockup.png"
-        alt="Advanced Glaucoma EyeCare resource design shown on a laptop">
+      <img src="resume/agec_mockup.png"
+           alt="Advanced Glaucoma EyeCare resource design shown on a laptop">
     </div>
 
     <!-- PROJECT DETAILS -->
@@ -193,7 +318,6 @@
 
       <div class="section-content">
         <h2>The project</h2>
-
         <p>
           A consistent educational experience designed to help
           patients find and explore information about glaucoma
@@ -208,7 +332,6 @@
 
       <div class="section-content">
         <h2>What needed to be addressed</h2>
-
         <p>
           The original website communicated the practice’s expertise
           and services, but its image-heavy presentation and dense
@@ -227,7 +350,6 @@
 
       <div class="section-content">
         <h2>How I approached the design</h2>
-
         <p>
           I was given medical reference resources and asked to design
           the glaucoma care pages in the style of the homepage.
@@ -248,7 +370,6 @@
         <h2>Decisions behind the interface</h2>
 
         <div class="decision-list">
-
           <div class="decision">
             <h3>Resource-first organization</h3>
             <p>
@@ -275,25 +396,25 @@
               of medical information.
             </p>
           </div>
-
         </div>
       </div>
     </section>
 
     <!-- 05 SELECTED SCREENS -->
     <section class="section-wide" id="designs">
-
       <span class="eyebrow">05 / Selected screens</span>
       <h2>Design exploration &amp; final screens</h2>
 
       <div class="image-gallery">
 
-        <!-- ORIGINAL WEBSITE HOMEPAGE -->
+        <!-- ORIGINAL HOMEPAGE -->
         <figure class="image-block">
-          <img
-            src="resume/agec-1.JPG"
-            alt="Original Advanced Glaucoma EyeCare homepage showing the website navigation and photographic hero banner"
-            loading="lazy">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original AGEC homepage">
+            <img src="resume/agec-1.JPG"
+                 alt="Original Advanced Glaucoma EyeCare homepage"
+                 loading="lazy">
+          </button>
 
           <figcaption>
             <strong>Original website homepage.</strong>
@@ -302,12 +423,14 @@
           </figcaption>
         </figure>
 
-        <!-- ORIGINAL SERVICES SECTION -->
+        <!-- ORIGINAL SERVICES -->
         <figure class="image-block">
-          <img
-            src="resume/agec-2.JPG"
-            alt="Original AGEC services section with large background photography and informational tabs"
-            loading="lazy">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original services section">
+            <img src="resume/agec-2.JPG"
+                 alt="Original AGEC services section"
+                 loading="lazy">
+          </button>
 
           <figcaption>
             <strong>Original services section.</strong>
@@ -318,10 +441,12 @@
 
         <!-- ORIGINAL SERVICES CLOSE-UP -->
         <figure class="image-block">
-          <img
-            src="resume/agec-3.JPG"
-            alt="Close-up of the original AGEC services content with large text and a pale yellow information panel"
-            loading="lazy">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original services content">
+            <img src="resume/agec-3.JPG"
+                 alt="Original AGEC services content"
+                 loading="lazy">
+          </button>
 
           <figcaption>
             <strong>Original content presentation.</strong>
@@ -332,10 +457,12 @@
 
         <!-- ORIGINAL EDUCATIONAL RESOURCE -->
         <figure class="image-block">
-          <img
-            src="resume/dontlose-og.JPG"
-            alt="Original Don't Lose Sight of Glaucoma educational resource with numbered sections and diagrams"
-            loading="lazy">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge original glaucoma resource">
+            <img src="resume/dontlose-og.JPG"
+                 alt="Original Don't Lose Sight of Glaucoma educational resource"
+                 loading="lazy">
+          </button>
 
           <figcaption>
             <strong>Original educational material.</strong>
@@ -345,12 +472,14 @@
           </figcaption>
         </figure>
 
-        <!-- REDESIGNED EDUCATIONAL RESOURCE -->
+        <!-- REDESIGNED RESOURCE -->
         <figure class="image-block">
-          <img
-            src="resume/dontlose-new.png"
-            alt="Redesigned glaucoma educational resource with a sidebar, numbered sections, and consistent headings"
-            loading="lazy">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge redesigned glaucoma resource">
+            <img src="resume/dontlose-new.png"
+                 alt="Redesigned Don't Lose Sight of Glaucoma resource page"
+                 loading="lazy">
+          </button>
 
           <figcaption>
             <strong>Redesigned educational resource.</strong>
@@ -362,10 +491,12 @@
 
         <!-- RESOURCE NAVIGATION -->
         <figure class="image-block">
-          <img
-            src="resume/newnav.png"
-            alt="AGEC resource overview page showing expanded sidebar navigation and topic-based resource links"
-            loading="lazy">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge resource overview and navigation">
+            <img src="resume/newnav.png"
+                 alt="AGEC resource overview and sidebar navigation"
+                 loading="lazy">
+          </button>
 
           <figcaption>
             <strong>Resource overview and navigation.</strong>
@@ -375,12 +506,14 @@
           </figcaption>
         </figure>
 
-        <!-- YAG LASER ARTICLE -->
+        <!-- YAG LASER -->
         <figure class="image-block">
-          <img
-            src="resume/YAG-Laser.png"
-            alt="AGEC YAG laser procedure page with consistent sidebar navigation, headings, explanatory text, and medical diagram"
-            loading="lazy">
+          <button class="gallery-open" type="button"
+                  aria-label="Enlarge YAG Laser resource page">
+            <img src="resume/YAG-Laser.png"
+                 alt="AGEC YAG Laser educational resource page"
+                 loading="lazy">
+          </button>
 
           <figcaption>
             <strong>Consistent resource page design.</strong>
@@ -399,7 +532,6 @@
 
       <div class="section-content">
         <h2>Collaboration and refinement</h2>
-
         <p>
           During collaboration, another designer revised the
           navigation to reveal more individual resource links by
@@ -417,7 +549,6 @@
 
       <div class="section-content">
         <h2>What I learned</h2>
-
         <p>
           This project strengthened my ability to extend an
           established visual direction, organize complex
@@ -437,9 +568,59 @@
 
   </main>
 
+  <!-- IMAGE MODAL -->
+  <dialog class="image-modal" id="imageModal"
+          aria-label="Enlarged project image">
+
+    <div class="modal-toolbar">
+      <button class="modal-close" id="closeModal" type="button">
+        Close ✕
+      </button>
+    </div>
+
+    <img class="modal-image" id="modalImage" alt="">
+
+    <p class="modal-caption" id="modalCaption"></p>
+  </dialog>
+
   <footer class="site-footer">
     <span>© 2026 Amber Nave</span>
     <span>UX/UI Design · Digital Media</span>
   </footer>
+
+  <script>
+    const modal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalCaption = document.getElementById("modalCaption");
+    const closeModal = document.getElementById("closeModal");
+
+    document.querySelectorAll(".gallery-open").forEach(button => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        const figure = button.closest("figure");
+        const caption = figure.querySelector("figcaption strong");
+
+        modalImage.src = image.src;
+        modalImage.alt = image.alt;
+        modalCaption.textContent = caption
+          ? caption.textContent
+          : image.alt;
+
+        modal.showModal();
+      });
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.close();
+    });
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) {
+        modal.close();
+      }
+    });
+  </script>
 </body>
+</html>
+
 </html>
