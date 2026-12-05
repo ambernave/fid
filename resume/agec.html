@@ -63,6 +63,72 @@
     width: calc(100% - 40px);
   }
 }
+    
+/* AGEC Gallery Layout */
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+  margin-top: 36px;
+  margin-bottom: 70px;
+  align-items: start;
+}
+
+/* Individual Gallery Cards */
+.image-gallery .image-block {
+  background: #ffffff;
+  border: 1px solid #DCDDD8;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(34, 37, 34, 0.05);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+/* Gallery Card Hover */
+.image-gallery .image-block:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(34, 37, 34, 0.09);
+}
+
+/* Gallery Images */
+.image-gallery .image-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+/* Captions */
+.image-gallery .image-block figcaption {
+  margin-top: 18px;
+  padding: 0 4px 4px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #555a56;
+}
+
+.image-gallery .image-block figcaption strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #222522;
+  font-size: 15px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .image-gallery {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .image-gallery .image-block {
+    padding: 14px;
+  }
+}
   </style>
 </head>
 
